@@ -1,3 +1,9 @@
+## [2.1.21](https://github.com/rvagg/github-webhook-handler/compare/v2.1.20...v2.1.21) (2026-12-01)
+
+### Trivial Changes
+
+* **deps-dev:** bump semantic-release from 25.0.9 to 26.0.1 ([#85](https://github.com/rvagg/github-webhook-handler/issues/85)) ([b64c067](https://github.com/rvagg/github-webhook-handler/commit/b64c067605c2e00cddac42d840dfa19de98c0a62))
+
 ## [2.1.20](https://github.com/rvagg/github-webhook-handler/compare/v2.1.19...v2.1.20) (2026-10-30)
 
 ### Trivial Changes
