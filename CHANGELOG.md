@@ -1,3 +1,9 @@
+## [2.1.22](https://github.com/rvagg/github-webhook-handler/compare/v2.1.21...v2.1.22) (2026-12-04)
+
+### Trivial Changes
+
+* **deps:** bump the github-actions-minor-patch group with 2 updates ([#87](https://github.com/rvagg/github-webhook-handler/issues/87)) ([83f122a](https://github.com/rvagg/github-webhook-handler/commit/83f122a48e2e243ca9f2488b039612187e585215))
+
 ## [2.1.21](https://github.com/rvagg/github-webhook-handler/compare/v2.1.20...v2.1.21) (2026-12-01)
 
 ### Trivial Changes
