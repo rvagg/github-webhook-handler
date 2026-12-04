@@ -1,0 +1,15 @@
+# Copy into .github/workflows/ beside depsound.yml. This workflow does no
+# work and holds no permissions: completing it starts depsound.yml through
+# workflow_run. A PR can edit or delete its own copy, which only decides
+# whether a review starts; it cannot change what the review runs or posts.
+name: depsound trigger
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "depsound reviews this head from the default branch workflow"

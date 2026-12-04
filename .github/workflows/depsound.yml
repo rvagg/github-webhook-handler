@@ -1,33 +1,42 @@
-# Copy into .github/workflows/ of the repo you want reviewed. One workflow,
-# two jobs: review computes with a read-only token, post holds the write
-# scopes. The README explains the security model.
+# Copy into .github/workflows/ of the repo you want reviewed, together with
+# depsound-trigger.yml. Two jobs: review computes with a read-only token, post
+# holds the write scopes. The README explains the security model.
 #
-# pull_request_target runs the base branch's workflow definition and action
-# pin (a PR cannot modify what executes here), and its token can post the
-# comment, including on Dependabot and fork PRs whose own token is read-only.
-# It is safe here because no PR code is ever checked out or executed: the
-# review job reads the PR's manifest bytes as git objects, and depsound's
-# parsers treat all of it as hostile data.
+# workflow_run always runs the default branch's copy of this file and its
+# action pins, so a PR cannot modify what executes here, and its token can
+# post the comment, including on Dependabot and fork PRs whose own token is
+# read-only. It is safe because no PR code is ever checked out or executed:
+# the review job reads the PR's manifest bytes as git objects, and depsound's
+# parsers treat all of it as hostile data. Both jobs resolve the PR from the
+# event's head commit, never from the trigger run's output.
 name: depsound
 on:
-  pull_request_target:
+  workflow_run:
+    workflows: [depsound trigger]
+    types: [completed]
 
 permissions: {} # scopes are granted per job below
 
+concurrency:
+  group: depsound-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: true
+
 jobs:
   review:
+    if: ${{ github.event.workflow_run.event == 'pull_request' }}
     runs-on: ubuntu-latest
     permissions:
-      contents: read # diff the PR's manifests; this job never sees a write token
+      contents: read      # diff the PR's manifests; this job never sees a write token
+      pull-requests: read # find the PR whose head triggered this run
     steps:
-      - uses: rvagg/depsound-action@35bd416b68633433781626a5e69e95d1c96958a1 # v0.5.1
+      - uses: rvagg/depsound-action@3c56395372a1ec049362cc8b594183886d73abfb # v0.6.0
   post:
     needs: review
-    if: ${{ always() && needs.review.result != 'cancelled' }} # a failed review still posts its failure marker
+    if: ${{ always() && needs.review.result != 'cancelled' && github.event.workflow_run.event == 'pull_request' }} # a failed review still posts its failure marker
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write # upsert the sticky comment
       checks: write        # set the neutral check
       actions: read        # download the report artifact
     steps:
-      - uses: rvagg/depsound-action/post@35bd416b68633433781626a5e69e95d1c96958a1 # v0.5.1
+      - uses: rvagg/depsound-action/post@3c56395372a1ec049362cc8b594183886d73abfb # v0.6.0
